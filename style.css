@@ -1,0 +1,206 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Junicode, Georgia, "Times New Roman", serif;
+}
+
+body {
+  background-color: black;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  padding: 20px;
+}
+
+#card {
+  background-color: #1a1a1a;
+  min-width: 320px;
+  max-width: 400px;
+  width: 100%;
+  padding: 24px 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  border: 2px solid skyblue;
+  border-radius: 12px;
+  box-shadow: 0 8px 30px rgba(135, 206, 235, 0.15);
+  transition: all 0.3s ease;
+}
+
+#card:hover {
+  box-shadow: 0 10px 35px rgba(135, 206, 235, 0.25);
+}
+
+#heading {
+  color: #ffffff;
+  font-size: 1.6rem;
+  font-weight: bold;
+  letter-spacing: 0.5px;
+  margin-bottom: 6px;
+  text-align: center;
+}
+
+#todoInput {
+  width: 100%;
+  max-width: 280px;
+  padding: 8px 12px;
+  background-color: #121212;
+  color: #ffffff;
+  border: 1px solid #333333;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  outline: none;
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+#todoInput::placeholder {
+  color: #888888;
+}
+
+#todoInput:focus {
+  border-color: skyblue;
+  box-shadow: 0 0 8px rgba(135, 206, 235, 0.4);
+}
+
+#addBtn {
+  background-color: skyblue;
+  color: #000000;
+  width: 100%;
+  max-width: 280px;
+  padding: 8px 16px;
+  border-radius: 8px;
+  border: none;
+  font-size: 0.95rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+#addBtn:hover {
+  background-color: #72c5e8;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(135, 206, 235, 0.3);
+}
+
+#addBtn:active {
+  transform: translateY(0);
+  box-shadow: none;
+}
+
+/* =========================================================
+   UL & To-Do List Container Styling
+   ========================================================= */
+ul,
+#todoList {
+  width: 100%;
+  max-width: 280px;
+  list-style: none;
+  margin-top: 8px;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-height: 240px;
+  overflow-y: auto;
+  padding-right: 4px;
+}
+
+/* Custom Scrollbar for UL */
+ul::-webkit-scrollbar,
+#todoList::-webkit-scrollbar {
+  width: 4px;
+}
+
+ul::-webkit-scrollbar-track,
+#todoList::-webkit-scrollbar-track {
+  background: #121212;
+  border-radius: 4px;
+}
+
+ul::-webkit-scrollbar-thumb,
+#todoList::-webkit-scrollbar-thumb {
+  background: skyblue;
+  border-radius: 4px;
+}
+
+/* =========================================================
+   LI & Task Item Styling
+   ========================================================= */
+li,
+#todoList li {
+  background-color: #121212;
+  color: #ffffff;
+  border: 1px solid #222222;
+  border-left: 3px solid skyblue;
+  padding: 10px 12px;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 0.95rem;
+  transition: all 0.2s ease;
+  word-break: break-word;
+}
+
+li:hover,
+#todoList li:hover {
+  background-color: #1a1a1a;
+  border-color: #333333;
+  border-left-color: skyblue;
+  transform: translateX(2px);
+}
+
+/* Text inside LI */
+li span,
+#todoList li span {
+  flex-grow: 1;
+  text-align: left;
+}
+
+/* Completed Task State */
+li.completed,
+#todoList li.completed {
+  opacity: 0.45;
+  text-decoration: line-through;
+  border-left-color: #555555;
+}
+
+/* Checkbox inside LI */
+li input[type="checkbox"],
+#todoList li input[type="checkbox"] {
+  accent-color: skyblue;
+  cursor: pointer;
+  width: 16px;
+  height: 16px;
+}
+
+/* Delete button inside LI */
+li button,
+li .delete-btn,
+#todoList li button,
+#todoList li .delete-btn {
+  background: transparent;
+  border: none;
+  color: #ff6b6b;
+  font-size: 0.9rem;
+  font-weight: bold;
+  cursor: pointer;
+  padding: 2px 6px;
+  border-radius: 4px;
+  transition: all 0.2s ease;
+}
+
+li button:hover,
+li .delete-btn:hover,
+#todoList li button:hover,
+#todoList li .delete-btn:hover {
+  background-color: rgba(255, 107, 107, 0.15);
+  color: #ff4d4d;
+  transform: scale(1.1);
+}
